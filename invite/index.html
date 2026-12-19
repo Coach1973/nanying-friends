@@ -58,7 +58,16 @@ footer a{color:#f6d99a}
 @media(max-width:900px){.founders{grid-template-columns:repeat(3,1fr)}.steps,.tiers{grid-template-columns:1fr}}
 @media(max-width:560px){.founders{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}header nav{display:none}.card{padding:24px}}
 </style>
-</head>
+<style>
+.send-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.preview-card{border-radius:28px;overflow:hidden;box-shadow:0 24px 54px rgba(59,29,74,.3);background:linear-gradient(160deg,rgba(43,18,58,.9),rgba(122,58,140,.55)),url(../images/hero-friends.webp) center/cover;color:#fff6e3;padding:38px 32px;text-align:center;min-height:460px;display:flex;flex-direction:column;justify-content:center}
+.preview-card .pk{letter-spacing:.35em;color:#f6d99a;font-weight:700}
+.preview-card .avatar{width:84px;height:84px;margin:18px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d99a,#e3a33b 55%,#b565c4);display:grid;place-items:center;color:#3b1d4a;font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px}
+.preview-card h3{font-family:"Noto Serif TC",serif;font-size:36px;line-height:1.35;margin:12px 0}
+.preview-card h3 em{color:#f6d99a;font-style:normal}
+.preview-label{font-weight:900;color:#3b1d4a;font-size:24px;margin:0 0 14px}
+@media(max-width:900px){.send-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <header><div class="wrap"><span class="logo">南</span><b>南應之友聯誼會</b>
 <nav><a href="#why">緣起</a><a href="#founders">發起人</a><a href="#send">轉寄邀請</a><a href="#reply">我要回函</a></nav></div></header>
@@ -132,20 +141,29 @@ footer a{color:#f6d99a}
 <section id="send"><div class="wrap">
 <p class="chap">轉寄邀請</p><h2>把這份邀請函，<br>傳給你看重的人。</h2>
 <p>寫上你的名字、選擇邀請他做什麼，就會產生一封專屬邀請函。朋友打開時，第一眼就會看到是你邀請他。</p>
+<div class="send-grid">
 <div class="card">
 <label for="g-name">你的名字</label><input id="g-name" placeholder="例如：陳美玲" maxlength="20">
 <label for="g-type">邀請他</label>
 <select id="g-type"><option value="join">加入南應之友聯誼會</option><option value="brand">做個人品牌頁面</option><option value="sponsor">成為贊助廠商</option></select>
-<div class="actions"><button class="btn" type="button" id="genBtn">產生專屬邀請連結</button></div>
-<div class="gen-out" id="genOut">
-<p style="margin-top:0"><b>你的專屬邀請連結：</b></p>
-<p id="genLink"></p>
+<label for="genLinkInput">你的專屬邀請連結</label><input id="genLinkInput" readonly>
 <div class="actions">
 <button class="btn" type="button" id="genCopy">複製邀請</button>
 <a class="btn" id="genLine" href="#" target="_blank" rel="noopener">用 LINE 傳</a>
 <a class="btn ghost" style="color:#3b1d4a;border-color:#7a3a8c" id="genView" href="#" target="_blank" rel="noopener">看看朋友收到的樣子</a>
 </div>
 <p id="genNote"></p>
+</div>
+<div>
+<p class="preview-label">你的邀請卡會長這樣：</p>
+<div class="preview-card">
+<div class="pk">誠 摯 邀 請 你</div>
+<div class="avatar" id="pvAvatar">南</div>
+<p id="pvFrom" style="font-size:24px;color:#ffe9bd;margin:6px 0">南應之友 誠摯邀請你</p>
+<h3 id="pvTitle">邀請加入<br><em>南應之友聯誼會</em></h3>
+<p>這是一個令人期待，充滿驚喜的聯誼會。<br>友誼長存，歡樂不斷。</p>
+<p id="pvSub">加入會員免費，點開邀請函看看。</p>
+</div>
 </div>
 </div>
 </div></section>
@@ -192,19 +210,25 @@ function genLink(){
  var t=document.getElementById('g-type').value;
  return location.origin+location.pathname+'?from='+encodeURIComponent(n)+'&type='+t;
 }
-document.getElementById('genBtn').addEventListener('click',function(){
+function refreshGen(){
  var u=genLink(),n=document.getElementById('g-name').value.trim()||'南應之友',t=document.getElementById('g-type').value;
  var text=n+' 誠摯邀請你'+typeText[t]+'！這是一個令人期待，充滿驚喜的聯誼會，友誼長存，歡樂不斷。加入會員免費，點開邀請函看看：'+u;
- document.getElementById('genLink').textContent=u;
+ document.getElementById('genLinkInput').value=u;
  document.getElementById('genLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(text);
  document.getElementById('genView').href=u;
- document.getElementById('genOut').classList.add('show');
+ document.getElementById('pvAvatar').textContent=n.slice(0,1);
+ document.getElementById('pvFrom').textContent=n+' 誠摯邀請你';
+ document.getElementById('pvTitle').innerHTML=t==='join'?'邀請加入<br><em>南應之友聯誼會</em>':(t==='brand'?'邀請你做<br><em>個人品牌頁面</em>':'邀請你成為<br><em>贊助廠商</em>');
+ document.getElementById('pvSub').textContent=t==='join'?'加入會員免費，點開邀請函看看。':(t==='brand'?'NT$1,000・大樹教育顧問有限公司開立發票':'免費提供禮贈品，名字登上榮譽牆。');
  document.getElementById('genCopy').onclick=function(){
   (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject())
   .then(function(){document.getElementById('genNote').textContent='已複製，貼到 LINE 或訊息裡傳給朋友就好。'})
   .catch(function(){prompt('複製這段邀請',text)});
  };
-});
+}
+document.getElementById('g-name').addEventListener('input',refreshGen);
+document.getElementById('g-type').addEventListener('change',refreshGen);
+refreshGen();
 </script>
 </body>
 </html>
