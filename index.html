@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南應之友聯誼會｜友誼長存，歡樂不斷</title>
-<meta name="description" content="南應之友聯誼會：加入會員一定免費。在校生、畢業生、老師、家長、顧問與好朋友，全台灣不分身分／地區，一起把散落各地的南應人聚回來。">
+<meta name="description" content="南應之友聯誼會：加入會員免費。在校生、畢業生、老師、家長、顧問與好朋友，全台灣不分身分／地區，一起把散落各地的南應人聚回來。">
 <meta property="og:title" content="南應之友聯誼會｜友誼長存，歡樂不斷">
-<meta property="og:description" content="加入會員一定免費。時光走廊、校友之歌、傑出校友、人脈連結、回憶牆與聖誕餐會歷史足跡，都在這裡。">
+<meta property="og:description" content="加入會員免費。時光走廊、校友之歌、傑出校友、人脈連結、互動牆與聖誕餐會歷史足跡，都在這裡。">
 <meta property="og:image" content="images/hero-campus.webp">
 <meta name="theme-color" content="#2a1840">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -624,6 +624,18 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(max-width:1100px){.founder-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:900px){.founder-grid{grid-template-columns:repeat(3,1fr)}.free-card,.hist-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.founder-grid{grid-template-columns:repeat(2,1fr)}.logo3d{width:46px;height:46px}.logo3d.big{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.logo3d,.logo3d .r1,.logo3d .r2,.logo3d .dot,.hero-fx i{animation:none}}
+</style><style>
+#alumni{grid-template-columns:repeat(4,1fr);gap:18px}
+#alumni .al .ph{aspect-ratio:1/1}
+#alumni .al .bd{padding:16px}
+#alumni .al h3{font-size:24px}
+.wheel{height:132px;overflow-y:auto;scroll-snap-type:y mandatory;border:2px solid #e4d3e8;border-radius:14px;background:#fff;scrollbar-width:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel-pad{height:44px}
+.wheel-item{height:44px;line-height:44px;text-align:center;font-size:22px;color:#9a8aa8;scroll-snap-align:center;cursor:pointer}
+.wheel-item.on{color:#3b1d4a;font-weight:900;font-size:25px;background:linear-gradient(180deg,transparent,rgba(246,217,154,.45),transparent)}
+@media(max-width:900px){#alumni{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#alumni{grid-template-columns:1fr}#alumni .al{display:grid;grid-template-columns:118px 1fr}#alumni .al .ph{aspect-ratio:auto;height:100%;min-height:170px}}
 </style></head>
 <body>
 <a class="sr" href="#main">跳到主要內容</a>
@@ -640,7 +652,7 @@ input,select,textarea{max-width:100%;min-width:0}
       <a href="#biz">人脈連結</a>
       <a href="#membership">會員招募</a>
       
-      <a href="#history">歷史足跡</a><a href="#memory">互動・回憶牆</a>
+      <a href="#memory">互動牆</a><a href="#history">歷史足跡</a>
       <a class="btn btn-gold" href="#join">我要加入</a>
     </nav>
   </div>
@@ -660,11 +672,11 @@ input,select,textarea{max-width:100%;min-width:0}
       <a class="btn btn-line" href="#membership">會員招募</a>
       <a class="btn btn-line" href="https://event.bymyway.com/curated/tut-alumni-1213/" target="_blank" rel="noopener">聖誕餐會歷史足跡 ↗</a>
     </div>
-    <p class="hint">加入會員一定免費。只要姓名、手機和身分，其餘資料可以之後再補。</p>
+    <p class="hint">加入會員免費。只要姓名、手機和身分，其餘資料可以之後再補。</p>
     <div class="stats">
       <div class="stat"><div class="num"><span class="roll" data-to="1964">1964</span></div><div class="lbl">創校，從台南家專出發</div></div>
       <div class="stat"><div class="num"><span class="roll" data-to="60">60</span><small>+</small></div><div class="lbl">年辦學，一甲子校友</div></div>
-      <div class="stat"><div class="num"><span class="roll" data-to="0">0</span><small>元</small></div><div class="lbl">加入會員一定免費，全台灣不分分會</div></div>
+      <div class="stat"><div class="num"><span class="roll" data-to="0">0</span><small>元</small></div><div class="lbl">加入會員免費，全台灣不分分會</div></div>
       <div class="stat"><div class="num"><span class="roll" data-to="6">6</span></div><div class="lbl">位發起人，先把門打開</div></div>
     </div>
   </div>
@@ -826,13 +838,13 @@ input,select,textarea{max-width:100%;min-width:0}
 <section class="ch mship" id="membership" aria-labelledby="h-mship">
 <div class="wrap">
 <p class="chap"><b>第四章</b>會員招募</p>
-<h2 id="h-mship">加入會員，<em>一定免費</em>。</h2>
+<h2 id="h-mship">加入會員，<em>免費</em>。</h2>
 <p class="lead">南應之友聯誼會開放所有人申請加入，不限南應人、全台灣不分身分／地區。只要你和南應有一段緣分，或想和這群人做朋友，門就是開的。</p>
 <div class="who-grid" aria-label="可以加入的身分">
 <span>在校生</span><span>畢業生</span><span>在職老師</span><span>曾任教的老師</span><span>家長</span><span>外部顧問</span><span>好朋友</span><span>南應人的家人</span>
 </div>
 <div class="free-card">
-<div><b>免費會員</b><p>加入會員一定免費，沒有會費、沒有分級。參加聚會、進 LINE 社群、認識人脈、貼回憶牆，通通從免費開始。</p><a class="btn btn-gold" href="#join">免費加入</a></div>
+<div><b>至高無上的友誼是無價的</b><p>加入會員沒有會費，沒有分級。</p><a class="btn btn-gold" href="#join">免費加入</a></div>
 <div><b>個人品牌網頁（使用者付費）</b><p>會員想做一頁屬於自己的個人品牌網頁，收費 <strong>NT$1,000</strong>，由大樹教育顧問有限公司收款並開立發票。幹部與顧問團免費製作；是否製作，我們保留最終決定權。</p><a class="btn btn-plum" href="#join">申請製作</a></div>
 </div>
 <div class="split"><div><p class="chap"><b>試做簡介卡</b>Try it</p><h3>現在就試做你的簡介卡。</h3>
@@ -840,7 +852,7 @@ input,select,textarea{max-width:100%;min-width:0}
 <div class="try">
         <div>
           <label class="fld"><span>姓名</span><input id="b-name" placeholder="陳美玲" maxlength="10"></label>
-          <label class="fld"><span>畢業年與科系</span><input id="b-class" placeholder="85 級 服裝設計科" maxlength="20"></label>
+          <div class="fld"><span>你的身分（上下滑動選擇）</span><div class="wheel" id="idWheel" tabindex="0" role="listbox" aria-label="選擇身分"><div class="wheel-pad"></div><div class="wheel-item" role="option">在校生</div><div class="wheel-item" role="option">畢業生</div><div class="wheel-item" role="option">老師</div><div class="wheel-item" role="option">家長</div><div class="wheel-item" role="option">顧問</div><div class="wheel-item" role="option">好朋友</div><div class="wheel-pad"></div></div></div>
           <label class="fld"><span>現在的頭銜</span><input id="b-title" placeholder="美玲烘焙工作室 主理人" maxlength="24"></label>
           <label class="fld"><span>一句話介紹自己</span><input id="b-intro" placeholder="把台南的老味道，做成年輕人也愛的伴手禮。" maxlength="40"></label>
           <div class="fld"><span>換個主色</span><div class="sws">
@@ -851,8 +863,8 @@ input,select,textarea{max-width:100%;min-width:0}
           </div></div>
         </div>
         <div class="edm" aria-live="polite">
-          <div class="edm-head" id="edmHead"><small>Friends of Nanying · Member</small>南應人專訪・校友簡介<div class="edm-ava" id="e-ava">陳</div></div>
-          <div class="edm-body"><b id="e-name">陳美玲</b><span id="e-class">85 級 服裝設計科</span><span id="e-title">美玲烘焙工作室 主理人</span><p id="e-intro">把台南的老味道，做成年輕人也愛的伴手禮。</p>
+          <div class="edm-head" id="edmHead"><small>Friends of Nanying · Member</small>南應之友・會員簡介<div class="edm-ava" id="e-ava">陳</div></div>
+          <div class="edm-body"><b id="e-name">陳美玲</b><span id="e-class">畢業生</span><span id="e-title">美玲烘焙工作室 主理人</span><p id="e-intro">把台南的老味道，做成年輕人也愛的伴手禮。</p>
             <div class="edm-links"><span>官方網站</span><span>Facebook</span><span>LINE</span><span>收聽 Podcast</span></div></div>
         </div>
       </div>
@@ -906,7 +918,7 @@ input,select,textarea{max-width:100%;min-width:0}
     <p class="note-sm" style="margin-top:8px">※ 以上為示範單位，取自「AI 微論壇」台南場現場設攤與贊助的夥伴，正式榮譽牆將依聯誼會贊助廠商名單陸續更新。　<a class="link-arrow" href="#join" data-tier="贊助廠商">我是贊助廠商，我要提供禮贈品 →</a></p>
 
     <div class="quiz-faq"><div class="faq"><h3 style="font-size:30px;margin:0 0 18px">常見問題</h3>
-<details><summary>加入會員真的免費嗎？</summary><p>真的。加入會員一定免費，沒有會費，也沒有會員分級，大家都是南應之友。</p></details>
+<details><summary>加入會員真的免費嗎？</summary><p>真的。加入會員沒有會費，也沒有會員分級，大家都是南應之友。</p></details>
 <details><summary>我不是南應畢業的，可以加入嗎？</summary><p>可以。在校生、畢業生、在職或曾任教的老師、家長、外部顧問、好朋友都可以，全台灣不分身分／地區。</p></details>
 <details><summary>個人品牌網頁為什麼要收 1,000 元？</summary><p>做一頁個人品牌網頁需要查證、排版、出圖與上線維護，會員使用者付費 NT$1,000，由大樹教育顧問有限公司收款並開立發票。幹部與顧問團免費製作，我們保留最終決定權。</p></details>
 <details><summary>我沒有整理好的簡介和照片，可以申請嗎？</summary><p>可以。表單只要姓名、手機和身分，送出後專人會跟你聯繫，一步一步把照片和資料整理出來。</p></details>
@@ -914,20 +926,10 @@ input,select,textarea{max-width:100%;min-width:0}
 <details><summary>之後怎麼聯絡大家？</summary><p>我們會成立南應之友聯誼會 LINE 社群與 LINE 官方帳號，加入後專人會邀請你進群，聚會與活動都在那裡公布。</p></details>
 </div></div></div></section>
 
-<section class="ch history" id="history" aria-labelledby="h-history"><div class="wrap">
-<p class="chap"><b>歷史足跡</b>Our Footprints</p>
-<h2 id="h-history">我們一起走過的，<br>都算數。</h2>
-<p class="lead">從校友之歌、聖誕餐會到交換禮物與抽獎，每一頁都是大家付出過、笑過、聚過的證據。整合進來，不是懷舊，是讓新朋友知道：這裡真的有人在做事。</p>
-<div class="hist-grid">
-<a class="hist" href="https://event.bymyway.com/curated/tut-alumni-1213/" target="_blank" rel="noopener"><span>2026・12・13</span><b>會員大會暨聖誕餐會</b><p>藍白冬日・璀璨相聚。府城滿福婚宴會館三樓，那一晚我們把校園的溫暖帶進餐桌。</p><i>打開回憶 ↗</i></a>
-<a class="hist" href="https://tinyurl.com/xmas-gift-1213" target="_blank" rel="noopener"><span>聖誕餐會・現場工具</span><b>交換禮物與抽獎</b><p>即時配對、公開抽獎、認票不認人。現場一百多人一起玩的那套系統，留下來當紀念。</p><i>打開工具頁 ↗</i></a>
-<a class="hist" href="https://event.bymyway.com/curated/tut-song/" target="_blank" rel="noopener"><span>我們的歌</span><b>〈南應人，回家了〉</b><p>校友之歌專頁：歌詞、KTV 字幕與旋律都在這裡，想唱隨時回來唱。</p><i>去聽歌 ↗</i></a>
-<a class="hist" href="https://event.bymyway.com/curated/tutteam10/" target="_blank" rel="noopener"><span>走過的路</span><b>承前啟後・匯聚南應力</b><p>當年團隊理念頁，記錄了我們想為南應人做的六件事，今天由聯誼會接著做。</p><i>看理念頁 ↗</i></a>
-</div></div></section>
 <section class="memory" id="memory" aria-labelledby="h-memory">
   <div class="mem-hero dark">
     <div class="wrap">
-      <p class="chap"><b>第五章</b>互動記憶牆</p>
+      <p class="chap"><b>第五章</b>互動牆</p>
       <h2 id="h-memory">把你的南應，<br>貼回這面牆。</h2>
       <p class="lead" style="margin-top:18px">那些年在南應之心、鳳凰樹與紅樓宿舍的日子——你，還記得嗎？一張照片、一段文字，就是一頁回不去的時光。</p>
       <div class="mem-count" id="memCount" hidden><b id="memNum">0</b><span>則校友回憶已貼上牆</span></div>
@@ -995,12 +997,22 @@ input,select,textarea{max-width:100%;min-width:0}
 </section>
 
 <!-- ========== 第七章 加入 ========== -->
+<section class="ch history" id="history" aria-labelledby="h-history"><div class="wrap">
+<p class="chap"><b>歷史足跡</b>Our Footprints</p>
+<h2 id="h-history">我們一起走過的，<br>都算數。</h2>
+<p class="lead">從校友之歌、聖誕餐會到交換禮物與抽獎，每一頁都是大家付出過、笑過、聚過的證據。整合進來，不是懷舊，是讓新朋友知道：這裡真的有人在做事。</p>
+<div class="hist-grid">
+<a class="hist" href="https://event.bymyway.com/curated/tut-alumni-1213/" target="_blank" rel="noopener"><span>2026・12・13</span><b>會員大會暨聖誕餐會</b><p>藍白冬日・璀璨相聚。府城滿福婚宴會館三樓，那一晚我們把校園的溫暖帶進餐桌。</p><i>打開回憶 ↗</i></a>
+<a class="hist" href="https://tinyurl.com/xmas-gift-1213" target="_blank" rel="noopener"><span>聖誕餐會・現場工具</span><b>交換禮物與抽獎</b><p>即時配對、公開抽獎、認票不認人。現場一百多人一起玩的那套系統，留下來當紀念。</p><i>打開工具頁 ↗</i></a>
+<a class="hist" href="https://event.bymyway.com/curated/tut-song/" target="_blank" rel="noopener"><span>我們的歌</span><b>〈南應人，回家了〉</b><p>校友之歌專頁：歌詞、KTV 字幕與旋律都在這裡，想唱隨時回來唱。</p><i>去聽歌 ↗</i></a>
+<a class="hist" href="https://event.bymyway.com/curated/tutteam10/" target="_blank" rel="noopener"><span>走過的路</span><b>承前啟後・匯聚南應力</b><p>當年團隊理念頁，記錄了我們想為南應人做的六件事，今天由聯誼會接著做。</p><i>看理念頁 ↗</i></a>
+</div></div></section>
 <section class="ch join dark" id="join" aria-labelledby="h-join">
   <div class="wrap join-grid">
     <div>
       <p class="chap"><b>第六章</b>Now · Your turn</p>
       <h2 id="h-join">友誼長存，<br><em>歡樂不斷。</em></h2>
-      <p class="lead" style="margin-top:18px">不用先想起完整畢業資料。選好身分，留下姓名、手機和身分就可以送出。加入會員一定免費，我們後續再協助你進 LINE 社群。</p>
+      <p class="lead" style="margin-top:18px">不用先想起完整畢業資料。選好身分，留下姓名、手機和身分就可以送出。加入會員免費，我們後續再協助你進 LINE 社群。</p>
       <ol class="steps4" style="grid-template-columns:1fr 1fr">
         <li><b>填表選身分</b><span>必填只有三格。</span></li>
         <li><b>專人聯繫</b><span>確認身分與後續流程。</span></li>
@@ -1017,7 +1029,7 @@ input,select,textarea{max-width:100%;min-width:0}
     <div class="jform">
       <form id="joinForm" novalidate>
         <fieldset class="tiers"><legend>我要以什麼身分加入 <span class="req">＊</span></legend>
-<label class="tier"><input type="radio" name="tier" value="免費會員" checked><span><b>免費會員</b><small>加入會員一定免費</small></span></label>
+<label class="tier"><input type="radio" name="tier" value="免費會員" checked><span><b>免費會員</b><small>加入會員免費</small></span></label>
 <label class="tier"><input type="radio" name="tier" value="個人品牌網頁申請"><span><b>想做個人品牌網頁</b><small>NT$1,000・大樹教育顧問有限公司開立發票</small></span></label>
 <label class="tier"><input type="radio" name="tier" value="贊助廠商"><span><b>贊助廠商</b><small>免費・提供禮贈品給會員</small></span></label>
 </fieldset>
@@ -1313,7 +1325,7 @@ supBtn&&supBtn.addEventListener('click',function(){sn=(sn===null?0:sn)+1;showSup
   fetch(SUP,{method:'POST'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&typeof d.n==='number'&&d.n>sn){sn=d.n;showSup()}}).catch(function(){})});
 
 /* ---------- 第五章 會員 ---------- */
-[['#b-name','#e-name','陳美玲'],['#b-class','#e-class','85 級 服裝設計科'],['#b-title','#e-title','美玲烘焙工作室 主理人'],['#b-intro','#e-intro','把台南的老味道，做成年輕人也愛的伴手禮。']].forEach(function(m){
+[['#b-name','#e-name','陳美玲'],['#b-title','#e-title','美玲烘焙工作室 主理人'],['#b-intro','#e-intro','把台南的老味道，做成年輕人也愛的伴手禮。']].forEach(function(m){
   $(m[0]).addEventListener('input',function(){var v=this.value.trim()||m[2];$(m[1]).textContent=v;if(m[0]==='#b-name')$('#e-ava').textContent=Array.from(v)[0]})});
 $$('.sws button').forEach(function(b){b.addEventListener('click',function(){$$('.sws button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#edmHead').style.setProperty('--c',b.dataset.c)})});
 var Q=[{q:'你最希望加入聯誼會之後……',o:[['讓老同學知道我現在在做什麼',0],['讓更多人認識我的專業、找我合作',2]]},
@@ -1364,7 +1376,7 @@ jf.addEventListener('submit',function(e){
 syncTier();
 
 /* 分享 */
-var shareText='友誼長存，歡樂不斷。時光走廊、互動記憶牆、聯誼會資源與會員招募都在這一頁，30 秒加入南應之友聯誼會！';
+var shareText='友誼長存，歡樂不斷。時光走廊、互動牆、聯誼會資源與會員招募都在這一頁，30 秒加入南應之友聯誼會！';
 function pageUrl(){return location.href.split('#')[0].split('?')[0]}
 $('#lineShare').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(pageUrl())+'&text='+encodeURIComponent(shareText);
 function copy(){var u=pageUrl();(navigator.clipboard?navigator.clipboard.writeText(shareText+' '+u):Promise.reject()).then(function(){toast('已複製文案和連結')}).catch(function(){prompt('複製這個連結',u)})}
@@ -1468,5 +1480,12 @@ starNet($('.mem-hero'));starNet($('#vision'));starNet($('#join'));
 })();
 })();
 </script>
-</body>
+<script>(function(){var w=document.getElementById('idWheel');if(!w)return;var items=[].slice.call(w.querySelectorAll('.wheel-item')),out=document.getElementById('e-class'),idx=1,ctx=null;
+function tick(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=1800;g.gain.setValueAtTime(.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.05);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.06)}catch(e){}}
+function set(i,sound){i=Math.max(0,Math.min(items.length-1,i));if(i!==idx&&sound)tick();idx=i;items.forEach(function(el,j){el.classList.toggle('on',j===i);el.setAttribute('aria-selected',j===i)});if(out)out.textContent=items[i].textContent}
+function go(i){w.scrollTo({top:i*44,behavior:'smooth'})}
+w.addEventListener('scroll',function(){set(Math.round(w.scrollTop/44),true)},{passive:true});
+items.forEach(function(el,i){el.addEventListener('click',function(){go(i)})});
+w.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();go(idx+1)}if(e.key==='ArrowUp'){e.preventDefault();go(idx-1)}});
+w.scrollTop=44;set(1,false)})();</script></body>
 </html>
