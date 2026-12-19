@@ -1427,9 +1427,9 @@ jf.addEventListener('submit',function(e){
     if(line)$('#lineAdd').href=line;var ok=$('#joinOk');ok.classList.add('show');ok.focus()}
   function fail(){btn.disabled=false;btn.textContent=label;var er=$('#joinErr');er.textContent='網路不太穩，資料沒送出去，請稍後再按一次送出。';er.style.display='block'}
   if(t==='一般校友'){
-    fetch(API+'/api/tut/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,gradYear:year,department:dept,chapter:chapter,email:email,job:job,message:msg,source:/bymyway\.com$/.test(location.hostname)?'bymyway':location.hostname})})
-      .then(function(r){return r.json()}).then(function(d){done(d&&(d.greet_url||d.add_friend_url))})
-      .catch(function(){done(null)}); /* 舊版作法：網路異常也不卡住訪客，仍給加好友連結 */
+    var lines2=['方案：加入會員（免費）','身分／地區：'+chapter];if(year)lines2.push('畢業年：'+year);if(dept)lines2.push('科系：'+dept);if(job)lines2.push('現職或專業：'+job);
+    fetch(API+'/api/works/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'tut-membership',name:name,phone:phone,email:email,item:'加入會員（免費）',message:lines2.join('\n')+(msg?'\n'+msg:''),website:$('#j-website').value})})
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.ok)throw 0;done('https://lin.ee/rhrnXZt')}).catch(fail);
   }else{
     var lines=['方案：'+t,'身分／地區：'+chapter];if(year)lines.push('畢業年：'+year);if(dept)lines.push('科系：'+dept);if(job)lines.push('現職或專業：'+job);if(t==='贊助廠商')lines.push('禮贈品：'+$('#j-gift').value.trim());
     fetch(API+'/api/works/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'tut-membership',name:name,phone:phone,email:email,item:t,message:lines.join('\n')+(msg?'\n'+msg:''),website:$('#j-website').value})})

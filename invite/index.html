@@ -195,9 +195,10 @@ document.getElementById('replyForm').addEventListener('submit',function(e){
  var done=function(){note.innerHTML='謝謝你，回函已經寄到。專人會盡快與你聯繫，邀請你進 LINE 社群。也歡迎<a href="#send">把邀請函轉寄給朋友</a>。';btn.textContent='已寄出'};
  var fail=function(){btn.disabled=false;note.textContent='寄出失敗，請稍後再試，或直接到聯誼會首頁填加入表單。'};
  if(tier==='免費會員'){
-  fetch(API+'/api/tut/join',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({name:name,phone:phone,gradYear:year,department:dept,chapter:id,email:email,job:'',message:(from?'邀請人：'+from+'\n':'')+msg,source:'bymyway'})})
-   .then(function(r){return r.json()}).then(done).catch(done);
+  var lines2=['方案：加入會員（免費）','身分：'+id];if(year)lines2.push('畢業年：'+year);if(dept)lines2.push('科系：'+dept);if(from)lines2.push('邀請人：'+from);
+  fetch(API+'/api/works/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({site:'tut-membership',name:name,phone:phone,email:email,item:'加入會員（免費）',message:lines2.join('\n')+(msg?'\n'+msg:''),website:document.getElementById('r-web').value})})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.ok)throw 0;done()}).catch(fail);
  }else{
   var lines=['方案：'+tier,'身分：'+id];if(year)lines.push('畢業年：'+year);if(dept)lines.push('科系：'+dept);if(from)lines.push('邀請人：'+from);
   fetch(API+'/api/works/contact',{method:'POST',headers:{'Content-Type':'application/json'},
