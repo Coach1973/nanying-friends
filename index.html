@@ -1329,7 +1329,7 @@ $('#extList').innerHTML=EXT_LINKS.map(function(x){return '<li><a href="'+esc(x[2
 var BOARD=['楊孟薰','陳佩君','謝念均','許山本美道子','劉上維','邱鈺涵','林泓丞','曾智美','陳沛岺','潘皓瑋','林惠雯','彭韻錚','邱錦秀','顏妙青','金巧玲','陳孟珩','楊志芳','吳泰良','郭怡淳','孫熙閑'].map(function(n){return {name:n,title:'',bio:'',photo:'',links:[]}});
 var BUILD=(location.search.match(/[?&]build=([A-Za-z0-9]+)/)||[])[1]||'';
 function renderBoard(){if(!document.querySelector("#bdGrid"))return;
-  $('#boardSub').textContent=BUILD?'建置模式（只有您看得到）：每張卡的「編輯」可以上傳照片、補職稱和簡介。':'目前已有 '+BOARD.length+' 位南應之友發起人，名單建置中。每張卡都能點「編輯」直接補簡介、改字、加連結，不用登入。';
+  (document.querySelector('#boardSub')||{}).textContent=BUILD?'建置模式（只有您看得到）：每張卡的「編輯」可以上傳照片、補職稱和簡介。':'目前已有 '+BOARD.length+' 位南應之友發起人，名單建置中。每張卡都能點「編輯」直接補簡介、改字、加連結，不用登入。';
   $('#bdGrid').innerHTML=BOARD.map(function(p,i){
     var pic=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'">':'<span class="bd-ph" aria-hidden="true">'+esc(p.name.charAt(0))+'</span>';
     var more=(p.bio||(p.links&&p.links.length))?'<button type="button" class="bd-btn" data-i="'+i+'">簡介</button>':'';
@@ -1360,8 +1360,8 @@ fetch(API+'/api/tut/team/sponsor-disabled',{cache:'no-store'}).then(function(r){
   if(!Array.isArray(d))return;
   d=d.filter(function(p){return p&&p.name});
   
-  if(d.length)$('#spmSub').textContent='目前已有 '+d.length+' 位會員。每一位，都是聯誼會辦講座、做專訪、維護平台的力量。';
-  $('#spmGrid').innerHTML=d.map(function(p){
+  if(d.length)(document.querySelector('#spmSub')||{}).textContent='目前已有 '+d.length+' 位會員。每一位，都是聯誼會辦講座、做專訪、維護平台的力量。';
+  (document.querySelector('#spmGrid')||{}).innerHTML=d.map(function(p){
     var pic=p.photo&&/^https?:\/\//.test(p.photo)?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">':'<span class="bd-ph" aria-hidden="true">'+esc(Array.from(p.name)[0])+'</span>';
     return '<li class="bd-card"><div class="bd-photo">'+pic+'</div><div class="bd-info"><h4>'+esc(p.name)+'</h4><div class="bd-title">'+(p.company?'<b>'+esc(p.company)+'</b>':'')+esc(p.role||'')+'</div></div></li>'}).join('');
 }).catch(function(){});
@@ -1383,7 +1383,7 @@ fetch(API+'/api/tut/team/vendor',{cache:'no-store'}).then(function(r){return r.j
 }).catch(function(){});
 var bioOv=$('#bioOv'),bioBtn=null;
 function closeBio(){bioOv.classList.remove('open');bioBtn&&bioBtn.focus()}
-$('#bdGrid').addEventListener('click',function(e){var b=e.target.closest('button.bd-btn[data-i]');if(!b)return;var p=BOARD[+b.dataset.i];if(!p)return;bioBtn=b;
+($('#bdGrid')||document.createElement('div')).addEventListener('click',function(e){var b=e.target.closest('button.bd-btn[data-i]');if(!b)return;var p=BOARD[+b.dataset.i];if(!p)return;bioBtn=b;
   $('#bioName').textContent=p.name;$('#bioSub').textContent=p.title||'南應之友發起人';
   $('#bioText').innerHTML=(p.bio||'').split(/\r?\n\s*\r?\n|\r?\n/).filter(function(t){return t.trim()}).map(function(t){return '<p>'+esc(t.trim())+'</p>'}).join('');
   $('#bioLinks').innerHTML=(p.links||[]).filter(function(l){return l&&/^https?:\/\//i.test(l.url||'')}).map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label||'連結')+'</a>'}).join('');
@@ -1405,7 +1405,7 @@ var Q=[{q:'你最希望加入聯誼會之後……',o:[['讓老同學知道我�
   {q:'說到「自己的網頁」，你的狀況是？',o:[['有粉專或官網了，缺一張好轉傳的簡介',0],['一直想要一個像樣的個人品牌頁',2],['完全沒有，但不急',0]]},
   {q:'資料更新這件事……',o:[['偶爾才有新消息，自己來就好',0],['常有新活動、新頭銜，希望有人幫我顧',2]]}];
 var qi=0,score=0;
-function renderQ(){$$('.qsteps i').forEach(function(b,i){b.classList.toggle('on',i<=qi)});var qb=$('#qbody');
+function renderQ(){$$('.qsteps i').forEach(function(b,i){b.classList.toggle('on',i<=qi)});var qb=$('#qbody');if(!qb)return;
   if(qi<Q.length){qb.innerHTML='<h4>'+(qi+1)+'／3　'+Q[qi].q+'</h4><div class="qopts">'+Q[qi].o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div>'}
   else{var h=score>=4,tier=h?'會員':'會員';qb.innerHTML='<div class="qresult"><div style="font-size:20px;color:#d6c8e4">你的配對結果</div><div class="big">'+(h?'會員最適合你':'從會員開始剛剛好')+'</div><p>'+(h?'你需要的是一個會跟著你成長的品牌頁，掛在榮譽欄上，之後的更新也交給聯誼會。':'一次 Podcast 專訪＋一張好轉傳的簡介卡，先跟聯誼會連上線，之後隨時可以升級。')+'</p><a class="btn btn-gold" href="#join" data-tier="'+tier+'">我選'+tier+'</a> <button type="button" class="btn btn-line" id="qAgain" style="color:#f3ead9">重新測一次</button></div>'}}
 var _qb=$('#qbody');if(_qb)_qb.addEventListener('click',function(e){var b=e.target.closest('.qopts button');if(b){score+=Q[qi].o[+b.dataset.i][1];qi++;renderQ();return}if(e.target.id==='qAgain'){qi=0;score=0;renderQ()}});
