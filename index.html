@@ -1580,18 +1580,32 @@ var btn=document.getElementById('aiBtn'),panel=document.getElementById('aiPanel'
 btn.addEventListener('click',function(){panel.classList.toggle('open')});
 document.getElementById('aiClose').addEventListener('click',function(){panel.classList.remove('open')});
 function add(text,me){var p=document.createElement('p');p.className='ai-msg'+(me?' me':'');p.innerHTML=text;body.appendChild(p);body.scrollTop=body.scrollHeight}
-function answer(q){
+function kw(q){
  var a;
  if(/錢|免費|會費|費用/.test(q)&&!/品牌|網頁/.test(q))a='加入會員免費，沒有會費、沒有分級。至高無上的友誼是無價的。點頁面下方「我要加入」填姓名、手機、身分就可以。';
  else if(/品牌|網頁|1000|1,000/.test(q))a='個人品牌網頁 NT$1,000，由大樹教育顧問有限公司收款並開立發票；幹部與顧問團免費製作，我們保留最終決定權。在加入表單選「想做個人品牌網頁」即可。';
  else if(/LINE|line|社群|官方/.test(q))a='點這裡加入官方 LINE：<a href="https://lin.ee/rhrnXZt" target="_blank" rel="noopener">https://lin.ee/rhrnXZt</a>，聚會與活動都會在那裡公布。';
  else if(/邀請|朋友|分享|召集/.test(q))a='到<a href="invite/">邀請函頁</a>寫上你的名字，就能產生專屬邀請連結，還有即時預覽卡可以看，複製或用 LINE 傳給朋友。';
- else if(/發起人/.test(q))a='四位發起人是邱惠婷、陳佩君、林泓丞、吳大樹。想一起號召大家加入，可以在發起人區下方點「我也要成為發起人」填申請。';
+ else if(/發起人/.test(q))a='六位發起人是邱惠婷、陳佩君、林泓丞、吳泰良、楊志芳、吳大樹。想一起號召大家加入，可以在發起人區下方點「我也要成為發起人」填申請。';
  else if(/贊助|廠商|禮物|禮贈/.test(q))a='贊助廠商免費：提供產品讓聯誼會做福利、抽獎，我們把名字、商品放上贊助廠商榮譽牆。在加入表單選「贊助廠商」即可。';
  else if(/畢業|科系|家長|學生|老師|顧問|資格|可以加入/.test(q))a='可以。開放所有人加入：在校生、畢業生、在職或曾任教的老師、家長、外部顧問、好朋友都可以，全台灣不分分會。畢業年、科系都是選填。';
  else if(/聚會|活動|聖誕|餐會/.test(q))a='過去的聖誕餐會、交換禮物與抽獎都收在頁面下方的「歷史足跡」。新的聚會會在官方 LINE 公布，先<a href="https://lin.ee/rhrnXZt" target="_blank" rel="noopener">加入 LINE</a>就不會錯過。';
  else a='這個問題我先記下來，專人會回覆你。你也可以直接<a href="https://lin.ee/rhrnXZt" target="_blank" rel="noopener">加入官方 LINE</a>問，或在下方加入表單留下姓名手機，我們會聯繫你。';
- setTimeout(function(){add(a)},350);
+ return a;
+}
+var hist=[],busy=false,vid=(function(){try{var v=localStorage.getItem('nyVid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('nyVid',v)}return v}catch(e){return 'anon'}})();
+function fmt(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function answer(q){
+ if(busy)return;busy=true;
+ var wait=document.createElement('p');wait.className='ai-msg';wait.textContent='思考中…';body.appendChild(wait);body.scrollTop=body.scrollHeight;
+ var done=false;
+ function finish(html,raw){if(done)return;done=true;busy=false;wait.innerHTML=html;body.scrollTop=body.scrollHeight;if(raw){hist.push({role:'user',text:q},{role:'assistant',text:raw});hist=hist.slice(-8)}}
+ var ctl=('AbortController' in window)?new AbortController():null;
+ var tm=setTimeout(function(){if(ctl)ctl.abort();finish(kw(q))},20000);
+ fetch('/api/concierge/nanying-friends/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({message:q,history:hist,vid:vid,page:location.pathname})})
+ .then(function(r){return r.json()})
+ .then(function(d){clearTimeout(tm);if(d&&d.ok&&d.reply)finish(fmt(d.reply),d.reply);else finish(kw(q))})
+ .catch(function(){clearTimeout(tm);finish(kw(q))});
 }
 body.addEventListener('click',function(e){var b=e.target.closest('.ai-quick button');if(!b)return;add(b.dataset.q,true);answer(b.dataset.q)});
 document.getElementById('aiForm').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('aiInput'),q=i.value.trim();if(!q)return;add(q.replace(/</g,'&lt;'),true);i.value='';answer(q)});
